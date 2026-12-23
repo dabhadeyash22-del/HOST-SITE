@@ -465,8 +465,8 @@ const vidSrc=u=>/^(https?:|blob:|data:)/.test(u)?u:LFS_BASE+u;
 function showRv(){const x=t=>String(t||'').replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';');
 const card=(r,body)=>`<div class="tc"><div><span class="st5" aria-label="${+r.r||5} stars">${'★'.repeat(Math.min(5,+r.r||5))}</span>${body}<p><b>${x(r.n)}</b></p></div></div>`;
 const vid=u=>{const y=u.match(/(?:youtu\.be\/|[?&]v=|shorts\/)([\w-]{11})/);return y?`<iframe src="https://www.youtube-nocookie.com/embed/${y[1]}" title="Video feedback" allowfullscreen loading="lazy"></iframe>`:`<p><a class="btn g" target="_blank" rel="noopener noreferrer" href="${x(u)}">Watch video</a></p>`};
-const LV=[{v:'feedback/IMG_5849.MOV'}];
-const vidLocal=u=>`<video controls playsinline preload="metadata" style="width:100%;max-width:360px;border-radius:12px" src="${vidSrc(u)}"></video>`;
+const LV=[{v:'feedback/IMG_5849.mp4'}];
+const vidLocal=u=>`<video controls playsinline preload="metadata" style="width:100%;max-width:360px;border-radius:12px"><source src="${u}" type="video/mp4"></video>`;
 const V=RV.filter(r=>/^https:\/\//.test(r.v||'')),W=RV.filter(r=>r.t),none=m=>`<p class="sub">${m}</p>`;
 $('#tv').innerHTML=[...LV.map(r=>`<div class="tc"><div>${vidLocal(r.v)}</div></div>`),...V.map(r=>card(r,vid(r.v)))].join('')||none('Client videos will appear here.');
 $('#tg').innerHTML=W.map(r=>card(r,`<p>${x(r.t)}</p>`)).join('')||none('Be the first to share your experience.')}
